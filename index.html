@@ -1,0 +1,713 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Bavithra Baraneedharan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: single-column report with a sticky name bar; hero pairs the intro with an "at a glance" data sheet; experience reads as a dated timeline. */
+:root {
+  --bg: #F2F5F7;
+  --surface: #FFFFFF;
+  --fg: #14212B;
+  --muted: #53636F;
+  --line: #D6DEE4;
+  --accent: #0B7A75;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #DCF0EE;
+  --mark: #B7791F;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1A21; --surface: #15252E; --fg: #E5EDF1; --muted: #9DB0BB; --line: #29404C;
+    --accent: #52D1C6; --accent-ink: #072522; --accent-soft: #143B3B; --mark: #E4B15C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1A21; --surface: #15252E; --fg: #E5EDF1; --muted: #9DB0BB; --line: #29404C;
+  --accent: #52D1C6; --accent-ink: #072522; --accent-soft: #143B3B; --mark: #E4B15C;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 0 48px;
+}
+.wrap { max-width: 1040px; margin-inline: auto; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.1; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* top bar */
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+  margin-inline: -20px; padding: 12px 20px;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.bar-in { max-width: 1040px; margin-inline: auto; display: flex; align-items: center; gap: 20px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--fg); text-decoration: none; margin-right: auto; }
+.nav { display: flex; gap: 20px; }
+.nav a { font-family: var(--font-mono); font-size: 13px; color: var(--muted); text-decoration: none; letter-spacing: .02em; }
+.nav a:hover { color: var(--accent); }
+.theme-btn {
+  font-family: var(--font-mono); font-size: 12px; color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer;
+}
+.theme-btn:hover { border-color: var(--accent); }
+@media (max-width: 720px) { .nav { display: none; } }
+
+/* sections */
+section { padding-block: 56px 0; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mark); margin-bottom: 10px; }
+h2 { font-size: clamp(28px, 4vw, 38px); font-weight: 700; margin-bottom: 28px; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; align-items: start; padding-block: 56px 8px; }
+@media (max-width: 800px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+.hero h1 { font-size: clamp(40px, 7vw, 72px); font-weight: 700; letter-spacing: -.02em; }
+.hero .role { font-size: 19px; color: var(--muted); max-width: 52ch; margin-top: 18px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn {
+  display: inline-block; font-weight: 600; font-size: 15px; text-decoration: none;
+  padding: 11px 18px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--accent-ink);
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:hover { filter: brightness(1.08); }
+.sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+.sheet h3 { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.sheet dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 18px; }
+.sheet dt, .sheet dd { padding-block: 10px; border-top: 1px solid var(--line); margin: 0; }
+.sheet dt { font-family: var(--font-mono); font-size: 12px; color: var(--muted); padding-top: 13px; }
+.sheet dd { font-weight: 500; }
+.sheet .cgpa { font-family: var(--font-display); font-size: 40px; font-weight: 700; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.sheet .cgpa small { font-size: 16px; color: var(--muted); font-weight: 500; }
+
+/* about */
+.about p { max-width: 68ch; font-size: 18px; }
+
+/* timeline */
+.entry { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px 32px; padding-block: 28px; border-top: 1px solid var(--line); }
+.entry:last-child { border-bottom: 1px solid var(--line); }
+@media (max-width: 720px) { .entry { grid-template-columns: minmax(0, 1fr); } }
+.when { font-family: var(--font-mono); font-size: 13px; color: var(--muted); padding-top: 6px; }
+.entry h3 { font-size: 24px; font-weight: 700; }
+.org { color: var(--muted); margin-top: 4px; }
+.entry .lead { margin-top: 14px; max-width: 64ch; }
+.tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 18px; }
+.task { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.task b { display: block; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--mark); margin-bottom: 4px; }
+.task span { font-size: 15px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip { font-family: var(--font-mono); font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.bullets { margin-top: 14px; display: grid; gap: 8px; max-width: 64ch; }
+.bullets li { padding-left: 18px; position: relative; }
+.bullets li::before { content: ""; position: absolute; left: 0; top: .7em; width: 7px; height: 2px; background: var(--accent); }
+
+/* projects */
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.project h3 { font-size: 21px; font-weight: 700; }
+.project .btn { margin-top: auto; }
+button.btn { font-family: inherit; cursor: pointer; align-self: flex-start; }
+.stack { font-family: var(--font-mono); font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+/* skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.skill { display: flex; flex-direction: column; gap: 14px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+.skill h3 { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--mark); }
+.skill ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill li { padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 500; }
+
+/* certificates */
+.certs { border-top: 1px solid var(--line); }
+.cert { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 32px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+@media (max-width: 720px) { .cert { grid-template-columns: minmax(0, 1fr); } }
+.cert h3 { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--accent); }
+.cert ul { display: grid; gap: 4px; }
+
+/* activities */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 40px; }
+.cols h3 { font-size: 20px; margin-bottom: 14px; }
+.plain li { padding-block: 10px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.plain li span { color: var(--muted); font-size: 14px; }
+
+/* contact */
+.contact { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(22px, 4vw, 40px); }
+.contact h2 { margin-bottom: 12px; }
+.contact p.sub { color: var(--muted); max-width: 52ch; }
+.rows { display: grid; gap: 0; margin-top: 24px; }
+.crow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-block: 14px; border-top: 1px solid var(--line); }
+.crow .k { font-family: var(--font-mono); font-size: 12px; color: var(--muted); width: 80px; }
+.crow .v { font-weight: 500; overflow-wrap: anywhere; min-width: 0; }
+.copy { margin-left: auto; font-family: var(--font-mono); font-size: 12px; background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+.copy:hover { border-color: var(--accent); }
+footer { margin-top: 32px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">Bavithra B</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#games">Games</a>
+      <a href="#skills">Skills</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch colour theme">Theme</button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Portfolio · Computer Science and Engineering</div>
+      <h1>Bavithra Baraneedharan</h1>
+      <p class="role">Final-year Computer Science and Engineering student who likes building across domains. I work with Python and data, create responsive web pages, build IoT and embedded systems, and keep learning AI and cybersecurity.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn ghost" href="#projects">See my projects</a>
+        <a class="btn ghost" href="https://github.com/Bavithra78" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/b-bavithra" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <aside class="sheet" aria-label="At a glance">
+      <h3>At a glance</h3>
+      <dl>
+        <dt>CGPA</dt><dd><span class="cgpa">9.09<small> / 10</small></span></dd>
+        <dt>Degree</dt><dd>B.E. Computer Science and Engineering</dd>
+        <dt>Batch</dt><dd>2023 – 2027</dd>
+        <dt>Interests</dt><dd>Data Science, AI, Analytics</dd>
+        <dt>Based in</dt><dd>Panruti, Cuddalore</dd>
+        <dt>Languages</dt><dd>English, Tamil</dd>
+      </dl>
+    </aside>
+  </div>
+
+  <section id="about" class="about">
+    <div class="eyebrow">About</div>
+    <h2>What I am working towards</h2>
+    <p>I am a Computer Science Engineering student with a working knowledge of Python, data analytics and machine learning. I enjoy data analysis, visualization and problem solving, and I want to keep learning new technologies while contributing to the growth of the team and organization I join.</p>
+  </section>
+
+  <section id="experience">
+    <div class="eyebrow">Experience</div>
+    <h2>Internships</h2>
+
+    <article class="entry">
+      <div class="when">August 2026<br>1 month</div>
+      <div>
+        <h3>Data Analytics Intern</h3>
+        <p class="org">SkillCraft Technology</p>
+        <p class="lead">A one-month internship covering Excel dashboarding, data cleaning and business intelligence visualization, delivered as four hands-on tasks.</p>
+        <div class="tasks">
+          <div class="task"><b>Task 01 · Excel</b><span>Sales dashboard with Pivot Tables and Charts on Superstore sales data.</span></div>
+          <div class="task"><b>Task 02 · Python</b><span>Data cleaning and preprocessing in Pandas on the Global Superstore dataset.</span></div>
+          <div class="task"><b>Task 03 · Power BI / Tableau</b><span>Interactive dashboard analyzing HR Attrition and Happiness Index data.</span></div>
+          <div class="task"><b>Task 04 · EDA</b><span>Exploratory analysis of a marketing campaign dataset, with a 1-page business insights report.</span></div>
+        </div>
+        <div class="chip-row"><span class="chip">Letter of Recommendation received</span></div>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="when">February 2025</div>
+      <div>
+        <h3>Web Development Intern</h3>
+        <p class="org">Cloud Logic Technology, Pondicherry</p>
+        <ul class="bullets">
+          <li>Practical exposure to front-end technologies.</li>
+          <li>Built responsive web pages with HTML, CSS and JavaScript.</li>
+          <li>Learned web design principles, user interface development and basic web application concepts.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="projects">
+    <div class="eyebrow">Projects</div>
+    <h2>Things I have built</h2>
+    <div class="projects">
+      <article class="project">
+        <h3>Sales Data Analysis Dashboard</h3>
+        <p class="stack">Python · Pandas · NumPy · Matplotlib · Seaborn</p>
+        <ul class="bullets">
+          <li>Sales dashboard that shows performance and business trends.</li>
+          <li>Data cleaning, preprocessing and analysis to produce usable insights.</li>
+          <li>Visual reports on revenue, product performance and sales patterns.</li>
+        </ul>
+      </article>
+      <article class="project">
+        <h3>Temperature-Based Fan and AC Speed Controller</h3>
+        <p class="stack">Arduino · Temperature Sensor · Embedded C</p>
+        <ul class="bullets">
+          <li>Automated monitoring system that collects and processes real-time sensor data.</li>
+          <li>Logic that adjusts fan and AC speed as the temperature changes.</li>
+          <li>Hands-on practice with sensor data processing and real-time automation.</li>
+        </ul>
+      </article>
+      <article class="project">
+        <h3>Women Safety Through Real-Time Monitoring</h3>
+        <p class="stack">IoT · Sensors · GPS · Embedded System</p>
+        <ul class="bullets">
+          <li>24/7 tracking and alert features to support women's safety.</li>
+          <li>Emergency notifications for critical situations such as accidents or unsafe conditions.</li>
+          <li>Automatic escalation to trusted contacts when repeated alerts go unanswered.</li>
+          <li>Live location sharing for faster assistance and response.</li>
+        </ul>
+      </article>
+      <article class="project">
+        <h3>Duely: Loan and Interest Tracker</h3>
+        <p class="stack">HTML · CSS · JavaScript · GitHub Pages</p>
+        <ul class="bullets">
+          <li>Loan notebook that tracks vatti (interest), GST and discount for loans taken and given.</li>
+          <li>Shows monthly payment, months paid and left, remaining balance, next due date and overdue payments.</li>
+          <li>Month-by-month payment schedule, simple and EMI interest methods, and a copyable loan summary.</li>
+        </ul>
+        <a class="btn" href="https://bavithra78.github.io/Duely-website/" target="_blank" rel="noopener">Open Duely ↗</a>
+      </article>
+      <article class="project">
+        <h3>Sky on That Day</h3>
+        <p class="stack">HTML · CSS · JavaScript · Three.js · GSAP · GitHub Pages</p>
+        <ul class="bullets">
+          <li>Pick any date to see that night's moon in 3D, a sky map and planet positions.</li>
+          <li>Moon calendar, starlight match, a tune and colours made from the date.</li>
+          <li>Draw your own constellation, release a wish lantern and make a sky poster.</li>
+        </ul>
+        <a class="btn" href="https://bavithra78.github.io/Sky-on-that-Day-website/" target="_blank" rel="noopener">Open Sky on That Day ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="games">
+    <div class="eyebrow">Games</div>
+    <h2>Games I have built</h2>
+    <div class="projects">
+      <article class="project">
+        <h3>Word Hunt</h3>
+        <p class="stack">HTML · CSS · JavaScript · GitHub Pages</p>
+        <ul class="bullets">
+          <li>Interactive word-search game playable in a web browser.</li>
+          <li>Published online using GitHub Pages.</li>
+        </ul>
+        <a class="btn" href="https://bavithra78.github.io/Word-Hunt/" target="_blank" rel="noopener">Play Word Hunt ↗</a>
+      </article>
+      <article class="project">
+        <h3>Word Challenge Game</h3>
+        <p class="stack">HTML · CSS · JavaScript · GitHub Pages</p>
+        <ul class="bullets">
+          <li>Browser-based word game designed for an interactive gaming experience.</li>
+          <li>Published online using GitHub Pages.</li>
+        </ul>
+        <a class="btn" href="https://bavithra78.github.io/Word-Challenge-game/" target="_blank" rel="noopener">Play Word Challenge ↗</a>
+      </article>
+      <article class="project">
+        <h3>Number Lock Game</h3>
+        <p class="stack">HTML · CSS · JavaScript · GitHub Pages</p>
+        <ul class="bullets">
+          <li>Interactive number puzzle game playable in a web browser.</li>
+          <li>Published online using GitHub Pages.</li>
+        </ul>
+        <a class="btn" href="https://bavithra78.github.io/Number-lock-Game/" target="_blank" rel="noopener">Play Number Lock ↗</a>
+      </article>
+      <article class="project">
+        <h3>XOXO Quiz Game</h3>
+        <p class="stack">HTML · CSS · JavaScript · GitHub Pages</p>
+        <ul class="bullets">
+          <li>Tic-tac-toe where a player answers a general knowledge question to claim a box.</li>
+          <li>Two-player and vs Computer modes with a live scoreboard.</li>
+        </ul>
+        <button class="btn" type="button" id="xoxoOpen">Play XOXO Quiz ↗</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow">Skills</div>
+    <h2>Tools I work with</h2>
+    <div class="skills">
+      <div class="skill"><h3>Programming</h3><ul><li>Python</li><li>SQL</li><li>Data Structures</li><li>Algorithms</li><li>Problem Solving</li></ul></div>
+      <div class="skill"><h3>Data and BI</h3><ul><li>MySQL</li><li>Power BI</li><li>Tableau</li><li>MS Excel</li></ul></div>
+      <div class="skill"><h3>Web</h3><ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
+      <div class="skill"><h3>Dev tools</h3><ul><li>Git</li><li>GitHub</li><li>VS Code</li></ul></div>
+      <div class="skill"><h3>Design</h3><ul><li>Canva</li></ul></div>
+      <div class="skill"><h3>Soft skills</h3><ul><li>Quick learning</li><li>Time management</li><li>Adaptability</li></ul></div>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <div class="eyebrow">Certified courses</div>
+    <h2>Learning on record</h2>
+    <div class="certs">
+      <div class="cert"><h3>NPTEL · IIT Roorkee</h3><ul><li>Data Analytics with Python (Elite Certification)</li></ul></div>
+      <div class="cert"><h3>Infosys Springboard</h3><ul><li>Power BI, Tableau</li></ul></div>
+      <div class="cert"><h3>Udemy</h3><ul><li><a href="https://ude.my/UC-dc360401-505e-437d-a6f3-640ce27a1d2f" target="_blank" rel="noopener">100 Days of Code: The Complete Python Pro Bootcamp ↗</a> (57 hours)</li></ul></div>
+      <div class="cert"><h3>AWS × Simplilearn SkillUp</h3><ul><li>Amazon Simple Storage Service (Amazon S3) Storage Classes</li></ul></div>
+      <div class="cert"><h3>IBM</h3><ul><li>Getting Started with Artificial Intelligence</li></ul></div>
+      <div class="cert"><h3>Cisco Networking Academy</h3><ul><li>CCNA: Introduction to Networking</li><li>Cyber Threat Management</li></ul></div>
+      <div class="cert"><h3>Tata Group × Forage</h3><ul><li>Gen AI Powered Data Analytics Job Simulation</li><li>Cybersecurity Analyst Job Simulation</li><li>Data Labeling Job Simulation</li></ul></div>
+      <div class="cert"><h3>BCG X × Forage</h3><ul><li>Introduction to Data for Decision Makers Job Simulation</li></ul></div>
+      <div class="cert"><h3>Mastercard × Forage</h3><ul><li>Cybersecurity Job Simulation</li></ul></div>
+    </div>
+  </section>
+
+  <section id="activities">
+    <div class="eyebrow">Beyond the classroom</div>
+    <h2>Workshops and hackathons</h2>
+    <div class="cols">
+      <div>
+        <h3>Professional development</h3>
+        <ul class="plain">
+          <li>Full Stack with AI Masterclass (3 days) <span>Ocean Academy</span></li>
+          <li>AI Workflow Automation Masterclass <span>n8n</span></li>
+          <li>Venture Idea Development Bootcamp <span>Ignite</span></li>
+          <li>Workshop on Security Tools in Linux <span>ISTE</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Hackathons</h3>
+        <ul class="plain">
+          <li>National Level <span>SRM Institute of Science and Technology</span></li>
+          <li>Inter-College <span>Mailam Engineering College</span></li>
+          <li>Intra-College <span>IFET College of Engineering</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="eyebrow">Education</div>
+    <h2>Where I studied</h2>
+    <div class="certs">
+      <div class="cert"><h3>2023 – 2027</h3><ul><li><strong>Bachelor of Engineering, Computer Science and Engineering</strong></li><li>CGPA 9.09</li></ul></div>
+      <div class="cert"><h3>2022 – 2023</h3><ul><li><strong>12th Grade, Government Girls Higher Secondary School</strong></li><li>82.17%</li></ul></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <div class="eyebrow">Contact</div>
+      <h2>Let's talk</h2>
+      <p class="sub">I am open to internships, entry-level roles and projects in software, data, AI and embedded systems.</p>
+      <div class="rows">
+        <div class="crow"><span class="k">Email</span><span class="v" id="vEmail">bbavithra782006@gmail.com</span><button class="copy" type="button" data-target="vEmail">Copy</button></div>
+        <div class="crow"><span class="k">Phone</span><span class="v" id="vPhone">9345592397</span><button class="copy" type="button" data-target="vPhone">Copy</button></div>
+        <div class="crow"><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/b-bavithra" target="_blank" rel="noopener">linkedin.com/in/b-bavithra</a></div>
+        <div class="crow"><span class="k">GitHub</span><a class="v" href="https://github.com/Bavithra78" target="_blank" rel="noopener">github.com/Bavithra78</a></div>
+        <div class="crow"><span class="k">Location</span><span class="v">Panruti, Cuddalore</span></div>
+      </div>
+    </div>
+    <footer>© 2026 Bavithra Baraneedharan</footer>
+  </section>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("themeBtn");
+  try { var saved = localStorage.getItem("theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  function isDark() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  btn.addEventListener("click", function () {
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+  document.querySelectorAll(".copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var el = document.getElementById(b.getAttribute("data-target"));
+      var text = el.textContent.trim();
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        b.textContent = "Selected";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { b.textContent = "Copied"; }, fallback);
+      } else { fallback(); }
+      setTimeout(function () { b.textContent = "Copy"; }, 1800);
+    });
+  });
+})();
+</script>
+
+<dialog id="xoxoBox" aria-label="XOXO Quiz Game" style="width:100vw;height:100%;max-width:100vw;max-height:100%;padding:0;border:0;background:#1e1b4b">
+  <div style="display:flex;flex-direction:column;height:100%">
+    <button type="button" id="xoxoClose" class="btn" style="align-self:flex-end;margin:8px;cursor:pointer">✕ Back to portfolio</button>
+    <iframe title="XOXO Quiz Game" style="flex:1;border:0;width:100%" srcdoc="<!DOCTYPE html>
+<html lang=&quot;en&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<title>XOXO Game</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: system-ui, sans-serif; background: #111827; color: #f9fafb; padding: 16px;
+  }
+  main { width: 100%; max-width: 360px; text-align: center; }
+  h1 { letter-spacing: 6px; margin-bottom: 16px; }
+  button {
+    font: inherit; color: inherit; cursor: pointer; border: 0;
+    background: #1f2937; border-radius: 10px;
+  }
+  .row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .row > * { flex: 1; }
+  .row button { padding: 10px; }
+  .row button.active { background: #6366f1; }
+  .score { background: #1f2937; border-radius: 10px; padding: 8px; font-size: 13px; }
+  .score b { display: block; font-size: 22px; }
+  #status { min-height: 28px; margin: 8px 0 12px; font-size: 18px; }
+  #board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  .cell { aspect-ratio: 1; font-size: 56px; font-weight: 700; transition: transform .1s, background .2s; }
+  .cell:hover:empty { background: #374151; transform: scale(1.04); }
+  .cell.x { color: #38bdf8; }
+  .cell.o { color: #f472b6; }
+  .cell.win { background: #166534; animation: pop .4s ease; }
+  @keyframes pop { 50% { transform: scale(1.1); } }
+
+  body { background: linear-gradient(135deg, #4c1d95, #be185d, #f59e0b) fixed; }
+  main { max-width: 390px; background: rgba(17,12,41,.85); padding: 20px; border-radius: 24px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  h1 { font-size: 40px; background: linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6,#fbbf24); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  button, .score { background: #312e81; }
+  .row button.active { background: linear-gradient(90deg,#db2777,#7c3aed); }
+  .cell { background: linear-gradient(145deg,#4338ca,#312e81); box-shadow: 0 5px 0 #1e1b4b; }
+  .cell.x { color: #22d3ee; text-shadow: 0 0 14px #22d3ee; }
+  .cell.o { color: #fbbf24; text-shadow: 0 0 14px #fbbf24; }
+  .cell.win { background: linear-gradient(145deg,#22c55e,#15803d); color: #fff; }
+  #quiz { position: fixed; inset: 0; background: rgba(10,5,30,.8); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  #quiz[hidden], #next[hidden] { display: none; }
+  .card { width: 100%; max-width: 390px; max-height: 100%; overflow: auto; background: #1e1b4b; border: 2px solid #a78bfa; border-radius: 20px; padding: 20px; text-align: center; }
+  #who { color: #fbbf24; font-weight: 700; margin-bottom: 8px; }
+  #question { font-size: 18px; margin-bottom: 14px; }
+  #options button, #next { display: block; width: 100%; padding: 12px; margin-top: 8px; }
+  #options button:disabled { cursor: default; }
+  #options button.right { background: #15803d; }
+  #options button.wrong { background: #b91c1c; }
+  #result { margin-top: 12px; min-height: 22px; }
+  #next { background: linear-gradient(90deg,#db2777,#7c3aed); }
+</style>
+</head>
+<body>
+<main>
+  <h1>XOXO</h1>
+
+  <div class=&quot;row&quot;>
+    <button id=&quot;pvp&quot; class=&quot;active&quot;>2 Players</button>
+    <button id=&quot;cpu&quot;>vs Computer</button>
+  </div>
+
+  <div class=&quot;row&quot;>
+    <div class=&quot;score&quot;>X<b id=&quot;sx&quot;>0</b></div>
+    <div class=&quot;score&quot;>Draw<b id=&quot;sd&quot;>0</b></div>
+    <div class=&quot;score&quot;>O<b id=&quot;so&quot;>0</b></div>
+  </div>
+
+  <div id=&quot;status&quot; aria-live=&quot;polite&quot;></div>
+  <div id=&quot;board&quot;></div>
+
+  <div class=&quot;row&quot;>
+    <button id=&quot;again&quot;>New Round</button>
+    <button id=&quot;reset&quot;>Reset Score</button>
+  </div>
+</main>
+
+<div id=&quot;quiz&quot; hidden role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;question&quot;>
+  <div class=&quot;card&quot;>
+    <div id=&quot;who&quot;></div>
+    <div id=&quot;question&quot;></div>
+    <div id=&quot;options&quot;></div>
+    <div id=&quot;result&quot; aria-live=&quot;polite&quot;></div>
+    <button id=&quot;next&quot; hidden>Continue</button>
+  </div>
+</div>
+
+<script>
+  const WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const $ = id => document.getElementById(id);
+  let board, turn, over, vsCpu = false, timer;
+  const score = { X: 0, O: 0, D: 0 };
+
+  const cells = Array.from({ length: 9 }, (_, i) => {
+    const c = document.createElement('button');
+    c.className = 'cell';
+    c.setAttribute('aria-label', 'Cell ' + (i + 1));
+    c.onclick = () => {
+      if (over || asking || board[i]) return;
+      ask(i);
+    };
+    $('board').appendChild(c);
+    return c;
+  });
+
+  const winLine = b => WINS.find(([a, x, y]) => b[a] &amp;&amp; b[a] === b[x] &amp;&amp; b[a] === b[y]);
+
+  const QUESTIONS = [[&quot;Which is the smallest bone in the human body?&quot;, &quot;Stapes&quot;, &quot;Incus&quot;, &quot;Malleus&quot;, &quot;Femur&quot;], [&quot;Which planet has the longest day (one full rotation)?&quot;, &quot;Venus&quot;, &quot;Mercury&quot;, &quot;Jupiter&quot;, &quot;Neptune&quot;], [&quot;What is the capital of Australia?&quot;, &quot;Canberra&quot;, &quot;Sydney&quot;, &quot;Melbourne&quot;, &quot;Perth&quot;], [&quot;Who was the first Indian to win a Nobel Prize?&quot;, &quot;Rabindranath Tagore&quot;, &quot;C. V. Raman&quot;, &quot;Mother Teresa&quot;, &quot;Amartya Sen&quot;], [&quot;Which gas is most abundant in Earth's atmosphere?&quot;, &quot;Nitrogen&quot;, &quot;Oxygen&quot;, &quot;Carbon dioxide&quot;, &quot;Argon&quot;], [&quot;Which is the longest river that flows entirely within India?&quot;, &quot;Godavari&quot;, &quot;Ganga&quot;, &quot;Krishna&quot;, &quot;Narmada&quot;], [&quot;The Brihadeeswarar Temple in Thanjavur was built by which king?&quot;, &quot;Rajaraja Chola I&quot;, &quot;Rajendra Chola I&quot;, &quot;Karikala Chola&quot;, &quot;Narasimhavarman I&quot;], [&quot;Which vitamin is made in the skin with the help of sunlight?&quot;, &quot;Vitamin D&quot;, &quot;Vitamin A&quot;, &quot;Vitamin C&quot;, &quot;Vitamin K&quot;], [&quot;Which metal is liquid at 25\u00b0C?&quot;, &quot;Mercury&quot;, &quot;Zinc&quot;, &quot;Sodium&quot;, &quot;Lead&quot;], [&quot;Who wrote the Indian National Anthem?&quot;, &quot;Rabindranath Tagore&quot;, &quot;Bankim Chandra Chatterjee&quot;, &quot;Subramania Bharati&quot;, &quot;Sarojini Naidu&quot;], [&quot;What is the largest organ of the human body?&quot;, &quot;Skin&quot;, &quot;Liver&quot;, &quot;Brain&quot;, &quot;Lungs&quot;], [&quot;Which country has the most time zones, counting overseas territories?&quot;, &quot;France&quot;, &quot;Russia&quot;, &quot;USA&quot;, &quot;China&quot;], [&quot;In which year did India launch its first satellite, Aryabhata?&quot;, &quot;1975&quot;, &quot;1969&quot;, &quot;1980&quot;, &quot;1984&quot;], [&quot;Which blood group is the universal red cell donor?&quot;, &quot;O negative&quot;, &quot;O positive&quot;, &quot;AB positive&quot;, &quot;AB negative&quot;], [&quot;What is the chemical symbol for Potassium?&quot;, &quot;K&quot;, &quot;P&quot;, &quot;Po&quot;, &quot;Pt&quot;], [&quot;Which is the deepest ocean trench on Earth?&quot;, &quot;Mariana Trench&quot;, &quot;Tonga Trench&quot;, &quot;Java Trench&quot;, &quot;Puerto Rico Trench&quot;], [&quot;Who is known as the Father of the Indian Constitution?&quot;, &quot;B. R. Ambedkar&quot;, &quot;Jawaharlal Nehru&quot;, &quot;Rajendra Prasad&quot;, &quot;Sardar Patel&quot;], [&quot;Which part of the cell is called its powerhouse?&quot;, &quot;Mitochondria&quot;, &quot;Nucleus&quot;, &quot;Ribosome&quot;, &quot;Golgi body&quot;], [&quot;How many couplets does the Thirukkural have?&quot;, &quot;1330&quot;, &quot;1000&quot;, &quot;1300&quot;, &quot;1080&quot;], [&quot;Which is the smallest country in the world by area?&quot;, &quot;Vatican City&quot;, &quot;Monaco&quot;, &quot;Nauru&quot;, &quot;San Marino&quot;], [&quot;Who discovered penicillin?&quot;, &quot;Alexander Fleming&quot;, &quot;Louis Pasteur&quot;, &quot;Edward Jenner&quot;, &quot;Joseph Lister&quot;], [&quot;Which Indian state has the longest mainland coastline?&quot;, &quot;Gujarat&quot;, &quot;Tamil Nadu&quot;, &quot;Andhra Pradesh&quot;, &quot;Maharashtra&quot;], [&quot;How many bones does an adult human normally have?&quot;, &quot;206&quot;, &quot;201&quot;, &quot;212&quot;, &quot;300&quot;], [&quot;Which is the hardest natural mineral among these?&quot;, &quot;Diamond&quot;, &quot;Quartz&quot;, &quot;Topaz&quot;, &quot;Corundum&quot;], [&quot;Who invented the World Wide Web?&quot;, &quot;Tim Berners-Lee&quot;, &quot;Bill Gates&quot;, &quot;Vint Cerf&quot;, &quot;Charles Babbage&quot;], [&quot;Which planet has the most prominent ring system?&quot;, &quot;Saturn&quot;, &quot;Jupiter&quot;, &quot;Uranus&quot;, &quot;Neptune&quot;], [&quot;The Tropic of Cancer does NOT pass through which state?&quot;, &quot;Odisha&quot;, &quot;Gujarat&quot;, &quot;Tripura&quot;, &quot;Mizoram&quot;], [&quot;What does 'HTTP' stand for?&quot;, &quot;HyperText Transfer Protocol&quot;, &quot;HyperText Transmission Process&quot;, &quot;High Transfer Text Protocol&quot;, &quot;Hyperlink Text Transfer Program&quot;], [&quot;Which is the largest desert in the world?&quot;, &quot;Antarctic&quot;, &quot;Sahara&quot;, &quot;Arabian&quot;, &quot;Gobi&quot;], [&quot;C. V. Raman won the Nobel Prize in which field?&quot;, &quot;Physics&quot;, &quot;Chemistry&quot;, &quot;Medicine&quot;, &quot;Literature&quot;]];
+  let pool = [], asking = false, pending;
+  const shuffle = a => {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+
+  // Ask a question for cell i. Right answer: mark it. Wrong: turn passes.
+  function ask(i) {
+    asking = true;
+    if (!pool.length) pool = shuffle([...QUESTIONS]);
+    const [q, answer, ...others] = pool.pop();
+    const computer = vsCpu &amp;&amp; turn === 'O';
+    $('who').textContent = computer ? 'Computer (O) is answering...' : 'Player ' + turn + ', answer to claim the box';
+    $('question').textContent = q;
+    $('result').textContent = '';
+    $('next').hidden = true;
+    $('options').innerHTML = '';
+    const buttons = shuffle([answer, ...others]).map(text => {
+      const b = document.createElement('button');
+      b.textContent = text;
+      b.disabled = computer;
+      b.onclick = () => judge(b);
+      $('options').appendChild(b);
+      return b;
+    });
+    $('quiz').hidden = false;
+
+    function judge(chosen) {
+      const ok = chosen.textContent === answer;
+      buttons.forEach(b => {
+        b.disabled = true;
+        if (b.textContent === answer) b.classList.add('right');
+      });
+      if (!ok) chosen.classList.add('wrong');
+      $('result').textContent = ok ? '✅ Correct! The box is claimed.' : '❌ Wrong! Turn goes to the other player.';
+      pending = () => finish(i, ok);
+      $('next').hidden = false;
+    }
+
+    if (computer) {
+      timer = setTimeout(() => {
+        const right = Math.random() < 0.65;
+        judge(buttons.find(b => (b.textContent === answer) === right));
+      }, 1500);
+    }
+  }
+
+  function finish(i, ok) {
+    $('quiz').hidden = true;
+    asking = false;
+    if (ok) play(i);
+    else {
+      turn = turn === 'X' ? 'O' : 'X';
+      $('status').textContent = turn + &quot;'s turn&quot;;
+    }
+    if (vsCpu &amp;&amp; !over &amp;&amp; turn === 'O') {
+      asking = true;
+      timer = setTimeout(() => ask(bestMove()), 500);
+    }
+  }
+
+  function play(i) {
+    board[i] = turn;
+    cells[i].textContent = turn;
+    cells[i].classList.add(turn.toLowerCase());
+
+    const line = winLine(board);
+    if (line) {
+      over = true;
+      line.forEach(n => cells[n].classList.add('win'));
+      score[turn]++;
+      $('status').textContent = turn + ' wins! 🎉';
+    } else if (board.every(Boolean)) {
+      over = true;
+      score.D++;
+      $('status').textContent = &quot;It's a draw 🤝&quot;;
+    } else {
+      turn = turn === 'X' ? 'O' : 'X';
+      $('status').textContent = turn + &quot;'s turn&quot;;
+    }
+    showScore();
+  }
+
+  // Computer: win if possible, else block, else center, corner, side.
+  // Sometimes plays random so that you can beat it.
+  function bestMove() {
+    const free = board.map((v, i) => v ? null : i).filter(i => i !== null);
+    const random = list => list[Math.floor(Math.random() * list.length)];
+    for (const p of ['O', 'X']) {
+      const m = free.find(i => {
+        const copy = [...board];
+        copy[i] = p;
+        return winLine(copy);
+      });
+      if (m !== undefined) return m;
+    }
+    if (Math.random() < 0.25) return random(free);
+    if (free.includes(4)) return 4;
+    const corners = free.filter(i => [0, 2, 6, 8].includes(i));
+    return random(corners.length ? corners : free);
+  }
+
+  function showScore() {
+    $('sx').textContent = score.X;
+    $('so').textContent = score.O;
+    $('sd').textContent = score.D;
+  }
+
+  function newRound() {
+    clearTimeout(timer);
+    asking = false;
+    $('quiz').hidden = true;
+    board = Array(9).fill('');
+    turn = 'X';
+    over = false;
+    cells.forEach(c => { c.textContent = ''; c.className = 'cell'; });
+    $('status').textContent = &quot;X's turn&quot;;
+  }
+
+  function resetScore() {
+    score.X = score.O = score.D = 0;
+    showScore();
+    newRound();
+  }
+
+  function setMode(cpu) {
+    vsCpu = cpu;
+    $('cpu').classList.toggle('active', cpu);
+    $('pvp').classList.toggle('active', !cpu);
+    resetScore();
+  }
+
+  $('pvp').onclick = () => setMode(false);
+  $('cpu').onclick = () => setMode(true);
+  $('again').onclick = newRound;
+  $('next').onclick = () => pending();
+  $('reset').onclick = resetScore;
+  newRound();
+</script>
+</body>
+</html>
+"></iframe>
+  </div>
+</dialog>
+<script>
+  document.getElementById("xoxoOpen").onclick = function () { document.getElementById("xoxoBox").showModal(); };
+  document.getElementById("xoxoClose").onclick = function () { document.getElementById("xoxoBox").close(); };
+</script>
+
+</body></html>
